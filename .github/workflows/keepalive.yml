@@ -1,0 +1,24 @@
+name: Supabase Keep-Alive Ping
+
+on:
+  # This schedules the job to run automatically.
+  # This example runs every Monday and Thursday at 9:00 AM UTC.
+  # Supabase pauses after 7 days, so running twice a week is safe.
+  schedule:
+    - cron: '0 9 * * 1,4'
+  
+  # This allows you to manually trigger the workflow from the Actions tab.
+  workflow_dispatch:
+
+jobs:
+  ping_supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make an API Request to Supabase
+        # The 'curl' command sends a GET request to your Supabase project's REST API endpoint.
+        # It queries a simple, public-facing table (e.g., 'profiles') for activity.
+        # You will need to replace 'your_public_table' with the name of a real table you have.
+        run: |
+          curl -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/your_public_table?limit=1" \
+          -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
